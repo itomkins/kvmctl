@@ -1,0 +1,16 @@
+[project]
+name = "kvmctl"
+version = "0.1.0"
+description = "Look at and drive a computer through a network KVM, without a browser"
+requires-python = ">=3.9"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]

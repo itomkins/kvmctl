@@ -1,0 +1,19 @@
+#!/usr/bin/python3
+"""Thin launcher: find the package next to this file (through any symlink) and run it.
+
+Runs under Apple's /usr/bin/python3 on purpose: macOS Local Network privacy lets Apple-signed
+binaries reach the LAN from any host app, and blocks Homebrew/uv Pythons unless that app has
+been granted Local Network access.
+"""
+
+import os
+import sys
+
+if sys.version_info < (3, 9):
+    sys.exit(f"kvmctl: needs Python 3.9+; {sys.executable} is {sys.version.split()[0]}")
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+
+from kvmctl.cli import main  # noqa: E402
+
+sys.exit(main(sys.argv[1:]))
