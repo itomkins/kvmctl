@@ -3,6 +3,8 @@ name = "kvmctl"
 version = "0.1.0"
 description = "Look at and drive a computer through a network KVM, without a browser"
 requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
 
 [dependency-groups]

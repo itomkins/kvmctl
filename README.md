@@ -291,3 +291,7 @@ rm -r /path/to/kvmctl
 ```
 
 The password file belongs to the owner and is not part of kvmctl.
+
+## Licence
+
+MIT: see [LICENSE](LICENSE).
