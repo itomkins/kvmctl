@@ -14,28 +14,57 @@ one implementation, `kvmctl/devices/kvmd.py`.
 | `glkvm-rm1` | GL.iNet GL-RM1 | one |
 | `glkvm-rm4pe` | GL.iNet Comet X (GL-RM4PE), a four-port KVM | four, with one active at a time |
 
-kvmctl is Python 3.9+ with the standard library only, so there is nothing to install. `bin/kvmctl`
-is a thin launcher for the `kvmctl/` package.
+## Requirements
+
+- Python 3.9 or later. kvmctl uses only the standard library and has no dependencies.
+- Any OS that runs Python. kvmctl does nothing platform-specific. It has been developed and
+  tested on macOS only. Linux and Windows should work but are untested.
 
 ## Install
 
+Pick one of the following. Releases are listed on the
+[releases page](https://github.com/itomkins/kvmctl/releases).
+
+**As a tool, with uv or pipx** (Linux, Windows, or macOS outside the case described below):
+
 ```sh
-ln -s /path/to/kvmctl/bin/kvmctl ~/.local/bin/kvmctl
+uv tool install git+https://github.com/itomkins/kvmctl@v0.1.0
+# or
+pipx install git+https://github.com/itomkins/kvmctl@v0.1.0
 ```
 
-The symlink is already in place, and `~/.local/bin` is on `PATH`.
+This puts a `kvmctl` command on `PATH`. Run `uv tool upgrade kvmctl` or `pipx upgrade kvmctl`
+to upgrade.
 
-**Which Python runs it.** The launcher's shebang is `#!/usr/bin/python3`, which is Apple's
-Python 3.9.6, and this is deliberate. macOS Local Network privacy blocks a process that is not
-signed by Apple from reaching the LAN, unless the app that started it has been granted Local
-Network access. When that happens, every URL fails with `No route to host`. Homebrew and uv
-Pythons were blocked this way inside Claude Code. Apple-signed binaries such as
-`/usr/bin/python3` and `/usr/bin/curl` are not blocked. So the code stays Python 3.9-compatible,
-and the config is JSON, because 3.9 has no `tomllib`.
+**From a clone** (no installer needed):
+
+```sh
+git clone https://github.com/itomkins/kvmctl
+ln -s "$PWD/kvmctl/bin/kvmctl" ~/.local/bin/kvmctl   # macOS / Linux, with ~/.local/bin on PATH
+```
+
+`bin/kvmctl` is a thin launcher for the `kvmctl/` package. On Windows, run
+`py -m kvmctl ...` from the clone's directory, or use the uv or pipx install.
+
+### macOS: Local Network privacy
+
+macOS Local Network privacy blocks a process that is not signed by Apple from reaching the LAN,
+unless the app that started it has been granted Local Network access. When that happens, every
+URL fails with `No route to host`. Homebrew, uv and pipx Pythons were blocked this way when
+started from Claude Code. Apple-signed binaries such as `/usr/bin/python3` (Python 3.9.6) and
+`/usr/bin/curl` are not blocked.
+
+So the launcher's shebang is `#!/usr/bin/python3`, deliberately. If you hit `No route to host`
+on a Mac, install from a clone with the symlink instead of with uv or pipx, or grant the app
+that runs kvmctl Local Network access (System Settings → Privacy & Security → Local Network).
+This is also why the code stays Python 3.9-compatible, and why the config is JSON: 3.9 has no
+`tomllib`.
 
 ## Config
 
-The config is `~/.config/kvmctl/config.json` (mode 600), or whatever `--config PATH` points to.
+The config is `~/.config/kvmctl/config.json` in your home directory (on Windows,
+`%USERPROFILE%\.config\kvmctl\config.json`), or whatever `--config PATH` points to. It
+names a password file, so keep it readable only by you (`chmod 600` on macOS and Linux).
 Loading is strict. An unknown key, a missing key, a duplicate key, a key that belongs to another
 type, or a wrong type stops every command at startup.
 
@@ -254,11 +283,12 @@ and chords are untested on hardware, and nothing has been typed on the three `no
 `kvmd/apps/kvmd/api/hid.py`. The switch API follows GL.iNet's source (github.com/gl-inet/glkvm,
 `kvmd/apps/kvmd/api/switch.py` and `kvmd/apps/kvmd/switch/`).
 
-The live tests ran the installed `kvmctl`, through the `~/.local/bin` symlink and under
+The live tests ran the installed `kvmctl` on macOS, through the `~/.local/bin` symlink and under
 `/usr/bin/python3`.
 
-**Tests**: run `uv run --group dev pytest -q`. `.python-version` pins uv to 3.9, so uv picks
-`/usr/bin/python3` and the tests run on the same interpreter as the tool. They also pass under
+**Tests**: run `uv run --group dev pytest -q`. `.python-version` pins uv to 3.9. On macOS uv
+picks `/usr/bin/python3`, so the tests run on the same interpreter as the tool; elsewhere uv
+uses or downloads a 3.9. They also pass under
 3.15, using `uv run --isolated --python 3.15 --group dev pytest -q`. Apple's Python has no pytest
 of its own; uv puts pytest in a 3.9 virtualenv built from it. The tests run the real CLI and HTTPS
 client against a real local TLS server (`tests/conftest.py`), which records every request. For
@@ -284,13 +314,16 @@ switch that never completes, and a port that is not active.
 ## Removing it
 
 ```sh
+uv tool uninstall kvmctl        # or: pipx uninstall kvmctl
+# or, for a clone:
 rm ~/.local/bin/kvmctl
-rm -r ~/.config/kvmctl
-rm -r ~/.claude/skills/kvmctl
 rm -r /path/to/kvmctl
+
+rm -r ~/.config/kvmctl          # the config
 ```
 
-The password file belongs to the owner and is not part of kvmctl.
+If you have installed an agent skill that wraps kvmctl, remove that as well. The password file
+belongs to you and is not part of kvmctl.
 
 ## Licence
 

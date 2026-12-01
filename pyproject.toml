@@ -2,16 +2,27 @@
 name = "kvmctl"
 version = "0.1.0"
 description = "Look at and drive a computer through a network KVM, without a browser"
+readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
 
+[project.scripts]
+kvmctl = "kvmctl.cli:console"
+
+[project.urls]
+Repository = "https://github.com/itomkins/kvmctl"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["kvmctl"]
+
 [dependency-groups]
 dev = ["pytest>=8"]
-
-[tool.uv]
-package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

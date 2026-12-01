@@ -3,3 +3,4 @@ __pycache__/
 .pytest_cache/
 *.jpg
 .DS_Store
+dist/

@@ -229,3 +229,8 @@ def main(argv: list[str]) -> int:
     except KvmctlError as e:
         print(f"kvmctl: {e}", file=sys.stderr)
         return 1
+
+
+def console() -> int:
+    """Entry point for the installed `kvmctl` command and `python -m kvmctl`."""
+    return main(sys.argv[1:])

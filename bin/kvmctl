@@ -1,9 +1,10 @@
 #!/usr/bin/python3
 """Thin launcher: find the package next to this file (through any symlink) and run it.
 
-Runs under Apple's /usr/bin/python3 on purpose: macOS Local Network privacy lets Apple-signed
-binaries reach the LAN from any host app, and blocks Homebrew/uv Pythons unless that app has
-been granted Local Network access.
+Runs under /usr/bin/python3 on purpose. On macOS that is Apple's Python, and macOS Local Network
+privacy lets Apple-signed binaries reach the LAN from any host app, while it blocks Homebrew/uv
+Pythons unless that app has been granted Local Network access. Most Linux systems have
+/usr/bin/python3 too. Installed with uv or pipx, the `kvmctl` command runs kvmctl.cli:console instead.
 """
 
 import os
