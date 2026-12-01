@@ -22,15 +22,15 @@ one implementation, `kvmctl/devices/kvmd.py`.
 
 ## Install
 
-Pick one of the following. Releases are listed on the
-[releases page](https://github.com/itomkins/kvmctl/releases).
+Pick one of the following. kvmctl is on [PyPI](https://pypi.org/project/kvmctl/); releases are
+also listed on the [releases page](https://github.com/itomkins/kvmctl/releases).
 
 **As a tool, with uv or pipx** (Linux, Windows, or macOS outside the case described below):
 
 ```sh
-uv tool install git+https://github.com/itomkins/kvmctl@v0.1.0
+uv tool install kvmctl
 # or
-pipx install git+https://github.com/itomkins/kvmctl@v0.1.0
+pipx install kvmctl
 ```
 
 This puts a `kvmctl` command on `PATH`. Run `uv tool upgrade kvmctl` or `pipx upgrade kvmctl`
@@ -327,4 +327,4 @@ belongs to you and is not part of kvmctl.
 
 ## Licence
 
-MIT: see [LICENSE](LICENSE).
+MIT: see [LICENSE](https://github.com/itomkins/kvmctl/blob/main/LICENSE).
